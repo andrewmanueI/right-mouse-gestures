@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Right Mouse Gestures</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="topbar">
+        <div class="title-stage">
+          <canvas id="introLoopCanvas" class="intro-loop-canvas" aria-hidden="true"></canvas>
+          <div id="brandReveal" class="brand">
+            <img src="icons/icon32.png" alt="" class="brand-icon" />
+            <span class="brand-name">Right Mouse Gestures</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="card" aria-label="Active gestures">
+        <div id="gestureList" class="gesture-list"></div>
+      </section>
+
+      <button id="customizeBtn" class="settings-cta" type="button">
+        <span>Open Settings</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"></path>
+        </svg>
+      </button>
+
+      <p id="linuxHint" class="platform-note" hidden>
+        Double right-click for the browser menu.
+      </p>
+    </main>
+    <script src="actions.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
