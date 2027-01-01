@@ -15,8 +15,10 @@ const list = document.querySelector("#list"),
   colorHexInput = document.querySelector("#colorHexInput"),
   styleControl = document.querySelector("#styleControl"),
   widthControl = document.querySelector("#widthControl"),
+  hudSizeControl = document.querySelector("#hudSizeControl"),
   styleButtons = document.querySelectorAll(".style-btn"),
   widthButtons = document.querySelectorAll(".width-btn"),
+  hudSizeButtons = document.querySelectorAll(".hud-size-btn"),
   trailPreviewCard = document.querySelector("#trailPreviewCard"),
   trailPreviewCanvas = document.querySelector("#trailPreviewCanvas"),
   howCanvasWrap = document.querySelector("#howCanvasWrap"),
@@ -449,6 +451,17 @@ function formatArrows(code) {
     .join("") || "—";
 }
 
+function applyHudSize(size) {
+  const value = size === "small" || size === "large" ? size : "medium";
+  let idx = 1;
+  hudSizeButtons.forEach((btn) => {
+    const active = btn.dataset.size === value;
+    if (active) idx = Number(btn.dataset.idx) || 0;
+    btn.setAttribute("aria-pressed", String(active));
+  });
+  if (hudSizeControl) hudSizeControl.style.setProperty("--seg-idx", String(idx));
+}
+
 function applyTheme(theme, animate = false) {
   const value = theme === "light" || theme === "dark" ? theme : "auto";
   if (animate) {
@@ -834,6 +847,15 @@ widthButtons.forEach((btn) => {
   };
 });
 
+hudSizeButtons.forEach((btn) => {
+  btn.onclick = () => {
+    const hudSize = btn.dataset.size || "medium";
+    applyHudSize(hudSize);
+    chrome.storage.sync.set({ hudSize });
+    flashSaved();
+  };
+});
+
 if (trailPreviewCard) {
   trailPreviewCard.addEventListener("mouseenter", () => {
     previewHover = true;
@@ -861,6 +883,7 @@ chrome.storage.sync.get(
     showTrail: true,
     showGestureName: true,
     theme: "auto",
+    hudSize: "medium",
     trailColor: "#FFD60A",
     trailStyle: "smooth",
     trailWidth: 3.6,
@@ -869,6 +892,7 @@ chrome.storage.sync.get(
     showTrail.checked = r.showTrail;
     showGestureName.checked = r.showGestureName;
     applyTheme(r.theme);
+    applyHudSize(r.hudSize);
     trailConfig = {
       color: r.trailColor || "#FFD60A",
       style: r.trailStyle || "smooth",
@@ -895,6 +919,9 @@ chrome.storage.onChanged.addListener((changes, area) => {
   }
   if (changes.theme) {
     applyTheme(changes.theme.newValue);
+  }
+  if (changes.hudSize) {
+    applyHudSize(changes.hudSize.newValue);
   }
   let trailChanged = false;
   if (changes.trailColor) {

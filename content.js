@@ -17,6 +17,7 @@
     showTrail: true,
     showGestureName: true,
     theme: "auto",
+    hudSize: "medium",
     trailColor: "#FFD60A",
     trailStyle: "smooth",
     trailWidth: 3.6
@@ -91,6 +92,7 @@
         showTrail: true,
         showGestureName: true,
         theme: "auto",
+        hudSize: "medium",
         trailColor: "#FFD60A",
         trailStyle: "smooth",
         trailWidth: 3.6
@@ -100,6 +102,7 @@
           showTrail: result.showTrail,
           showGestureName: result.showGestureName,
           theme: result.theme || "auto",
+          hudSize: result.hudSize || "medium",
           trailColor: result.trailColor || "#FFD60A",
           trailStyle: result.trailStyle || "smooth",
           trailWidth: Number(result.trailWidth) || 3.6
@@ -108,6 +111,7 @@
         gestureMap = toGestureMap(result.gestures);
         if (trail) {
           trail.hud.dataset.theme = resolveHudTheme();
+          trail.hud.dataset.size = displaySettings.hudSize;
           applyTrailStyleToCtx(trail.ctx);
         }
       }
@@ -133,6 +137,10 @@
       if (changes.theme) {
         displaySettings.theme = changes.theme.newValue || "auto";
         if (trail) trail.hud.dataset.theme = resolveHudTheme();
+      }
+      if (changes.hudSize) {
+        displaySettings.hudSize = changes.hudSize.newValue || "medium";
+        if (trail) trail.hud.dataset.size = displaySettings.hudSize;
       }
       if (changes.trailColor) {
         displaySettings.trailColor = changes.trailColor.newValue || "#FFD60A";
@@ -172,71 +180,71 @@
   const ACTION_ICONS = {
     "back": {
       anim: "mg-anim-left",
-      svg: '<path class="mg-chv mg-c3" d="M14 7l-6.5 7 6.5 7"/><path class="mg-chv mg-c2" d="M22 7l-6.5 7 6.5 7"/><path class="mg-chv mg-c1" d="M30 7l-6.5 7 6.5 7"/>'
+      svg: '<path class="mg-chv mg-c3" d="M16 7.5L9 15l7 7.5"/><path class="mg-chv mg-c2" d="M24.5 7.5L17.5 15l7 7.5"/><path class="mg-chv mg-c1" d="M33 7.5L26 15l7 7.5"/>'
     },
     "forward": {
       anim: "mg-anim-right",
-      svg: '<path class="mg-chv mg-c1" d="M10 7l6.5 7-6.5 7"/><path class="mg-chv mg-c2" d="M18 7l6.5 7-6.5 7"/><path class="mg-chv mg-c3" d="M26 7l6.5 7-6.5 7"/>'
+      svg: '<path class="mg-chv mg-c1" d="M11 7.5L18 15l-7 7.5"/><path class="mg-chv mg-c2" d="M19.5 7.5L26.5 15l-7 7.5"/><path class="mg-chv mg-c3" d="M28 7.5L35 15l-7 7.5"/>'
     },
     "scroll-left": {
       anim: "mg-anim-left",
-      svg: '<path class="mg-chv mg-c3" d="M14 7l-6.5 7 6.5 7"/><path class="mg-chv mg-c2" d="M22 7l-6.5 7 6.5 7"/><path class="mg-chv mg-c1" d="M30 7l-6.5 7 6.5 7"/>'
+      svg: '<path class="mg-chv mg-c2" d="M18.5 7.5L11 15l7.5 7.5"/><path class="mg-chv mg-c1" d="M29.5 7.5L22 15l7.5 7.5"/>'
     },
     "scroll-right": {
       anim: "mg-anim-right",
-      svg: '<path class="mg-chv mg-c1" d="M10 7l6.5 7-6.5 7"/><path class="mg-chv mg-c2" d="M18 7l6.5 7-6.5 7"/><path class="mg-chv mg-c3" d="M26 7l6.5 7-6.5 7"/>'
+      svg: '<path class="mg-chv mg-c1" d="M14.5 7.5L22 15l-7.5 7.5"/><path class="mg-chv mg-c2" d="M25.5 7.5L33 15l-7.5 7.5"/>'
     },
     "scroll-up": {
       anim: "mg-anim-up",
-      svg: '<path class="mg-chv mg-c2" d="M13 13l7-6.5 7 6.5"/><path class="mg-chv mg-c1" d="M13 21l7-6.5 7 6.5"/>'
+      svg: '<path class="mg-chv mg-c2" d="M14.5 13.5L22 6.5l7.5 7"/><path class="mg-chv mg-c1" d="M14.5 22.5L22 15.5l7.5 7"/>'
     },
     "scroll-down": {
       anim: "mg-anim-down",
-      svg: '<path class="mg-chv mg-c1" d="M13 7l7 6.5 7-6.5"/><path class="mg-chv mg-c2" d="M13 15l7 6.5 7-6.5"/>'
+      svg: '<path class="mg-chv mg-c1" d="M14.5 7.5L22 14.5l7.5-7"/><path class="mg-chv mg-c2" d="M14.5 16.5L22 23.5l7.5-7"/>'
     },
     "scroll-top": {
       anim: "mg-anim-up",
-      svg: '<path d="M12 4.5h16"/><path class="mg-chv mg-c2" d="M13.5 14.5l6.5-6 6.5 6"/><path class="mg-chv mg-c1" d="M13.5 22l6.5-6 6.5 6"/>'
+      svg: '<path d="M13 5.5h18"/><path d="M22 24.5V10.5"/><path class="mg-chv mg-c1" d="M15.5 16.5L22 10l6.5 6.5"/>'
     },
     "scroll-bottom": {
       anim: "mg-anim-down",
-      svg: '<path class="mg-chv mg-c1" d="M13.5 6l6.5 6 6.5-6"/><path class="mg-chv mg-c2" d="M13.5 13.5l6.5 6 6.5-6"/><path d="M12 23.5h16"/>'
+      svg: '<path d="M13 24.5h18"/><path d="M22 5.5v14"/><path class="mg-chv mg-c1" d="M15.5 13.5L22 20l6.5-6.5"/>'
     },
     "close-tab": {
       anim: "mg-anim-pulse",
-      svg: '<path d="M14 8l12 12"/><path d="M26 8L14 20"/>'
+      svg: '<path d="M15.5 8.5l13 13"/><path d="M28.5 8.5l-13 13"/>'
     },
     "close-tabs-left": {
       anim: "mg-anim-left",
-      svg: '<path d="M29 6v16"/><path class="mg-chv mg-c1" d="M23 9.5l-9 9"/><path class="mg-chv mg-c2" d="M14 9.5l9 9"/>'
+      svg: '<path d="M31 6.5v17"/><path class="mg-chv mg-c1" d="M24 10l-9.5 10"/><path class="mg-chv mg-c2" d="M14.5 10l9.5 10"/>'
     },
     "close-tabs-right": {
       anim: "mg-anim-right",
-      svg: '<path d="M11 6v16"/><path class="mg-chv mg-c1" d="M17 9.5l9 9"/><path class="mg-chv mg-c2" d="M26 9.5l-9 9"/>'
+      svg: '<path d="M13 6.5v17"/><path class="mg-chv mg-c1" d="M20 10l9.5 10"/><path class="mg-chv mg-c2" d="M29.5 10L20 20"/>'
     },
     "close-other-tabs": {
       anim: "mg-anim-pulse",
-      svg: '<rect x="11" y="5" width="18" height="18" rx="4"/><path d="M16.5 10.5l7 7"/><path d="M23.5 10.5l-7 7"/>'
+      svg: '<rect x="12" y="5" width="20" height="20" rx="5"/><path d="M18.2 11.2l7.6 7.6"/><path d="M25.8 11.2l-7.6 7.6"/>'
     },
     "reopen-tab": {
       anim: "mg-anim-undo",
-      svg: '<path d="M12.5 14a7.5 7.5 0 1 0 2.2-5.3L12 11.4"/><path d="M12 6.5v5h5"/>'
+      svg: '<path d="M14 12.5h11a5.5 5.5 0 0 1 0 11h-6.5"/><path d="M18.5 7.5L13 12.5l5.5 5"/>'
     },
     "new-tab": {
       anim: "mg-anim-pulse",
-      svg: '<path d="M20 7v14"/><path d="M13 14h14"/>'
+      svg: '<path d="M22 7.5v15"/><path d="M14.5 15h15"/>'
     },
     "reload": {
       anim: "mg-anim-spin",
-      svg: '<path d="M27.5 14a7.5 7.5 0 1 1-2.2-5.3L28 11.4"/><path d="M28 6.5v5h-5"/>'
+      svg: '<path d="M29.8 15a7.8 7.8 0 1 1-2.3-5.5L30.5 12"/><path d="M30.5 6.8V12h-5.2"/>'
     },
     "reload-bypass-cache": {
       anim: "mg-anim-spin",
-      svg: '<path d="M27.5 14a7.5 7.5 0 1 1-2.2-5.3L28 11.4"/><path d="M28 6.5v5h-5"/><circle cx="20" cy="14" r="1.8"/>'
+      svg: '<path d="M29.5 12.5a7.8 7.8 0 0 0-14.2-1.8"/><path d="M29.8 7.5v5.2h-5.2"/><path d="M14.5 17.5a7.8 7.8 0 0 0 14.2 1.8"/><path d="M14.2 22.5v-5.2h5.2"/>'
     },
     "duplicate-tab": {
       anim: "mg-anim-pulse",
-      svg: '<rect x="17" y="10" width="11" height="11" rx="2.8"/><path d="M13 17h-.8A2.2 2.2 0 0 1 10 14.8v-6.6A2.2 2.2 0 0 1 12.2 6h6.6A2.2 2.2 0 0 1 21 8.2V9"/>'
+      svg: '<rect x="19" y="10" width="12.5" height="12.5" rx="3.2"/><path d="M15.5 18.5h-1.2a2.8 2.8 0 0 1-2.8-2.8V8.8A2.8 2.8 0 0 1 14.3 6h6.9A2.8 2.8 0 0 1 24 8.8v1.2"/>'
     }
   };
 
@@ -267,23 +275,23 @@
     .mg-hud {
       position: fixed;
       left: 50%;
-      top: 58vh;
+      bottom: 36px;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-width: 128px;
-      max-width: min(280px, calc(100vw - 32px));
-      padding: 15px 22px 14px;
+      gap: 8px;
+      min-width: 164px;
+      max-width: min(320px, calc(100vw - 32px));
+      padding: 20px 28px 18px;
       text-align: center;
-      border-radius: 24px;
+      border-radius: 28px;
       corner-shape: squircle;
       background: rgba(255, 255, 255, 0.72);
       -webkit-backdrop-filter: blur(6px) saturate(150%);
       backdrop-filter: blur(6px) saturate(150%);
-      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: inset 0 0 0 1.25px rgba(15, 23, 42, 0.12);
       color: #111318;
       font-family: var(--mg-font);
       font-optical-sizing: auto;
@@ -292,7 +300,7 @@
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
       opacity: 0;
-      transform: translate3d(-50%, -50%, 0) scale(0.86);
+      transform: translate3d(-50%, 14px, 0) scale(0.88);
       pointer-events: none;
       visibility: hidden;
       transition:
@@ -301,18 +309,34 @@
         visibility 0s linear 180ms;
     }
 
+    .mg-hud[data-size="small"] {
+      bottom: 30px;
+      gap: 6px;
+      min-width: 128px;
+      padding: 15px 22px 14px;
+      border-radius: 24px;
+    }
+
+    .mg-hud[data-size="large"] {
+      bottom: 42px;
+      gap: 10px;
+      min-width: 206px;
+      padding: 24px 36px 22px;
+      border-radius: 34px;
+    }
+
     .mg-hud[data-theme="dark"] {
       background: rgba(10, 27, 50, 0.62);
       -webkit-backdrop-filter: blur(6px) saturate(150%);
       backdrop-filter: blur(6px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 0 0 1.25px rgba(255, 255, 255, 0.16);
       color: #ffffff;
     }
 
     .mg-hud.mg-visible {
       visibility: visible;
       opacity: 1;
-      transform: translate3d(-50%, -50%, 0) scale(1);
+      transform: translate3d(-50%, 0, 0) scale(1);
       transition:
         transform 380ms var(--mg-spring-pop),
         opacity 150ms ease-out,
@@ -324,14 +348,14 @@
     }
 
     @keyframes mg-spring-bump {
-      0% { transform: translate3d(-50%, -50%, 0) scale(0.94); }
-      100% { transform: translate3d(-50%, -50%, 0) scale(1); }
+      0% { transform: translate3d(-50%, 0, 0) scale(0.94); }
+      100% { transform: translate3d(-50%, 0, 0) scale(1); }
     }
 
     .mg-hud.mg-exit {
       visibility: visible;
       opacity: 0;
-      transform: translate3d(-50%, -50%, 0) scale(0.9);
+      transform: translate3d(-50%, 8px, 0) scale(0.92);
       transition:
         transform 180ms var(--mg-ease-exit),
         opacity 160ms var(--mg-ease-exit);
@@ -339,14 +363,24 @@
 
     .mg-icon {
       display: block;
-      width: 40px;
-      height: 28px;
+      width: 50px;
+      height: 34px;
       overflow: visible;
       stroke: currentColor;
-      stroke-width: 2.4;
+      stroke-width: 2.3;
       stroke-linecap: round;
       stroke-linejoin: round;
       fill: none;
+    }
+
+    .mg-hud[data-size="small"] .mg-icon {
+      width: 40px;
+      height: 28px;
+    }
+
+    .mg-hud[data-size="large"] .mg-icon {
+      width: 60px;
+      height: 40px;
     }
 
     .mg-chv {
@@ -422,11 +456,19 @@
     }
 
     .mg-label {
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 600;
       line-height: 1.2;
-      letter-spacing: -0.022em;
+      letter-spacing: -0.024em;
       white-space: nowrap;
+    }
+
+    .mg-hud[data-size="small"] .mg-label {
+      font-size: 15px;
+    }
+
+    .mg-hud[data-size="large"] .mg-label {
+      font-size: 19.5px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -434,7 +476,7 @@
       .mg-hud.mg-visible,
       .mg-hud.mg-exit {
         transition: opacity 150ms ease;
-        transform: translate3d(-50%, -50%, 0);
+        transform: translate3d(-50%, 0, 0);
         animation: none;
       }
       .mg-icon,
@@ -594,10 +636,11 @@
     const hud = document.createElement("div");
     hud.className = "mg-hud";
     hud.dataset.theme = resolveHudTheme();
+    hud.dataset.size = displaySettings.hudSize || "medium";
 
     const iconSvg = document.createElementNS(SVG_NS, "svg");
     iconSvg.setAttribute("class", "mg-icon");
-    iconSvg.setAttribute("viewBox", "0 0 40 28");
+    iconSvg.setAttribute("viewBox", "0 0 44 30");
 
     const labelText = document.createElement("span");
     labelText.className = "mg-label";
