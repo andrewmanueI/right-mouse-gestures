@@ -20,7 +20,7 @@
     hudSize: "large",
     trailColor: "#F37420",
     trailStyle: "smooth",
-    trailWidth: 3.6
+    trailWidth: 5.5
   };
   let trailRgb = [243, 116, 32];
   let gestureMap = toGestureMap(DEFAULT_GESTURES);
@@ -38,7 +38,7 @@
   }
 
   function applyTrailStyleToCtx(ctx) {
-    const w = Number(displaySettings.trailWidth) || 3.6;
+    const w = Number(displaySettings.trailWidth) || 5.5;
     ctx.lineWidth = w;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
@@ -89,7 +89,7 @@
         hudSize: "large",
         trailColor: "#F37420",
         trailStyle: "smooth",
-        trailWidth: 3.6
+        trailWidth: 5.5
       },
       (result) => {
         displaySettings = {
@@ -99,7 +99,7 @@
           hudSize: result.hudSize || "large",
           trailColor: result.trailColor || "#F37420",
           trailStyle: result.trailStyle || "smooth",
-          trailWidth: Number(result.trailWidth) || 3.6
+          trailWidth: Number(result.trailWidth) || 5.5
         };
         trailRgb = parseHexRgb(displaySettings.trailColor);
         gestureMap = toGestureMap(result.gestures);
@@ -146,7 +146,7 @@
         if (trail) applyTrailStyleToCtx(trail.ctx);
       }
       if (changes.trailWidth) {
-        displaySettings.trailWidth = Number(changes.trailWidth.newValue) || 3.6;
+        displaySettings.trailWidth = Number(changes.trailWidth.newValue) || 5.5;
         if (trail) applyTrailStyleToCtx(trail.ctx);
       }
     });
@@ -410,7 +410,7 @@
 
   function strokePath(ctx, color) {
     if (displaySettings.trailStyle === "glow") {
-      const baseW = Number(displaySettings.trailWidth) || 3.6;
+      const baseW = Number(displaySettings.trailWidth) || 5.5;
       ctx.save();
       ctx.strokeStyle = color;
       ctx.globalAlpha = 0.26;
@@ -428,7 +428,7 @@
     if (!displaySettings.showTrail) return;
 
     const { ctx, points, curX, curY } = trail;
-    const pad = Math.ceil((Number(displaySettings.trailWidth) || 3.6) * 4 + 14);
+    const pad = Math.ceil((Number(displaySettings.trailWidth) || 5.5) * 4 + 14);
     const clearX = Math.max(0, Math.floor(trail.minX - pad));
     const clearY = Math.max(0, Math.floor(trail.minY - pad));
     const clearW = Math.ceil(trail.maxX - trail.minX + pad * 2);
