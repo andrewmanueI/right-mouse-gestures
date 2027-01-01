@@ -74,7 +74,7 @@ function playTitleIntro() {
 
     ctx.setTransform(introLoopCanvas.width / cssW, 0, 0, introLoopCanvas.height / cssH, 0, 0);
     ctx.clearRect(0, 0, cssW, cssH);
-    ctx.strokeStyle = "#FFD60A";
+    ctx.strokeStyle = "#F37420";
     ctx.lineWidth = 3.6;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
@@ -169,6 +169,8 @@ function renderGestures(gestures) {
     gestureList.appendChild(row);
   });
 }
+
+renderGestures(DEFAULT_GESTURES);
 
 chrome.storage.sync.get(
   { gestures: DEFAULT_GESTURES, theme: "auto" },

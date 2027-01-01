@@ -35,7 +35,7 @@ if (rateLink && chrome?.runtime?.id) {
 
 let settings = [];
 let trailConfig = {
-  color: "#FFD60A",
+  color: "#F37420",
   style: "smooth",
   width: 3.6,
 };
@@ -92,7 +92,7 @@ let previewAlpha = 1;
 
 function parseHexRgb(hex) {
   const clean = (hex || "").trim().replace(/^#/, "");
-  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return [255, 214, 10];
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return [243, 116, 32];
   return [
     parseInt(clean.slice(0, 2), 16),
     parseInt(clean.slice(2, 4), 16),
@@ -135,7 +135,7 @@ function playHeaderIntro(color = "#FFD60A") {
 
     ctx.setTransform(introLoopCanvas.width / cssW, 0, 0, introLoopCanvas.height / cssH, 0, 0);
     ctx.clearRect(0, 0, cssW, cssH);
-    ctx.strokeStyle = "#FFD60A";
+    ctx.strokeStyle = "#F37420";
     ctx.lineWidth = 3.6;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
@@ -207,7 +207,7 @@ function drawPreviewFrame(progress, alpha = 1) {
 
   const exactPos = Math.max(0, Math.min(1, progress)) * (LOOP_POINTS.length - 1);
   if (exactPos > 0.01 && alpha > 0.01) {
-    const color = trailConfig.color || "#FFD60A";
+    const color = trailConfig.color || "#F37420";
     const style = trailConfig.style || "smooth";
     const width = Number(trailConfig.width) || 3.6;
     const rgb = parseHexRgb(color);
@@ -299,7 +299,7 @@ function drawMiniCursor(ctx, x, y) {
   ctx.lineTo(10.6, 9.5);
   ctx.closePath();
   ctx.fillStyle = "#FFFFFF";
-  ctx.strokeStyle = "#071A34";
+  ctx.strokeStyle = "#111314";
   ctx.lineWidth = 1.6;
   ctx.lineJoin = "round";
   ctx.stroke();
@@ -337,7 +337,7 @@ function drawHowDemoFrame(progress, lineAlpha, cursorPt) {
   const exactPos = Math.max(0, Math.min(1, progress)) * (LOOP_POINTS.length - 1);
   if (exactPos > 0.01 && lineAlpha > 0.01) {
     ctx.globalAlpha = lineAlpha;
-    ctx.strokeStyle = "#FFD60A";
+    ctx.strokeStyle = "#F37420";
     ctx.lineWidth = 3.6;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
@@ -477,7 +477,7 @@ function applyTheme(theme, animate = false) {
   drawPreviewFrame(previewProgress, previewAlpha);
 }
 
-let pickerHsv = { h: 50, s: 0.96, v: 1 };
+let pickerHsv = { h: 24, s: 0.87, v: 0.95 };
 
 function rgbToHex(r, g, b) {
   return (
@@ -523,7 +523,7 @@ function hsvToHex(h, s, v) {
 }
 
 function syncColorPickerUI() {
-  const hex = trailConfig.color || "#FFD60A";
+  const hex = trailConfig.color || "#F37420";
   colorPad.style.setProperty("--picker-hue", String(Math.round(pickerHsv.h)));
   colorPadThumb.style.left = `${pickerHsv.s * 100}%`;
   colorPadThumb.style.top = `${(1 - pickerHsv.v) * 100}%`;
@@ -550,7 +550,7 @@ function closeColorPopover() {
 }
 
 function applyTrailPreview(replay = false) {
-  const color = trailConfig.color || "#FFD60A";
+  const color = trailConfig.color || "#F37420";
   const style = trailConfig.style || "smooth";
   const width = Number(trailConfig.width) || 3.6;
 
@@ -884,7 +884,7 @@ chrome.storage.sync.get(
     showGestureName: true,
     theme: "auto",
     hudSize: "large",
-    trailColor: "#FFD60A",
+    trailColor: "#F37420",
     trailStyle: "smooth",
     trailWidth: 3.6,
   },
@@ -894,7 +894,7 @@ chrome.storage.sync.get(
     applyTheme(r.theme);
     applyHudSize(r.hudSize);
     trailConfig = {
-      color: r.trailColor || "#FFD60A",
+      color: r.trailColor || "#F37420",
       style: r.trailStyle || "smooth",
       width: Number(r.trailWidth) || 3.6,
     };
@@ -925,7 +925,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   }
   let trailChanged = false;
   if (changes.trailColor) {
-    trailConfig.color = changes.trailColor.newValue || "#FFD60A";
+    trailConfig.color = changes.trailColor.newValue || "#F37420";
     syncHsvFromHex(trailConfig.color);
     trailChanged = true;
   }

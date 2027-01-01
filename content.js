@@ -18,18 +18,18 @@
     showGestureName: true,
     theme: "auto",
     hudSize: "large",
-    trailColor: "#FFD60A",
+    trailColor: "#F37420",
     trailStyle: "smooth",
     trailWidth: 3.6
   };
-  let trailRgb = [255, 214, 10];
+  let trailRgb = [243, 116, 32];
   let gestureMap = toGestureMap(DEFAULT_GESTURES);
   const darkSchemeQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
   function parseHexRgb(hex) {
-    if (typeof hex !== "string") return [255, 214, 10];
+    if (typeof hex !== "string") return [243, 116, 32];
     const clean = hex.trim().replace(/^#/, "");
-    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return [255, 214, 10];
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return [243, 116, 32];
     return [
       parseInt(clean.slice(0, 2), 16),
       parseInt(clean.slice(2, 4), 16),
@@ -87,7 +87,7 @@
         showGestureName: true,
         theme: "auto",
         hudSize: "large",
-        trailColor: "#FFD60A",
+        trailColor: "#F37420",
         trailStyle: "smooth",
         trailWidth: 3.6
       },
@@ -97,7 +97,7 @@
           showGestureName: result.showGestureName,
           theme: result.theme || "auto",
           hudSize: result.hudSize || "large",
-          trailColor: result.trailColor || "#FFD60A",
+          trailColor: result.trailColor || "#F37420",
           trailStyle: result.trailStyle || "smooth",
           trailWidth: Number(result.trailWidth) || 3.6
         };
@@ -137,7 +137,7 @@
         if (trail) trail.hud.dataset.size = displaySettings.hudSize;
       }
       if (changes.trailColor) {
-        displaySettings.trailColor = changes.trailColor.newValue || "#FFD60A";
+        displaySettings.trailColor = changes.trailColor.newValue || "#F37420";
         trailRgb = parseHexRgb(displaySettings.trailColor);
         if (trail) applyTrailStyleToCtx(trail.ctx);
       }
@@ -282,11 +282,11 @@
       text-align: center;
       border-radius: 28px;
       corner-shape: squircle;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(253, 249, 240, 0.84);
       -webkit-backdrop-filter: blur(6px) saturate(150%);
       backdrop-filter: blur(6px) saturate(150%);
-      box-shadow: inset 0 0 0 1.25px rgba(15, 23, 42, 0.12);
-      color: #111318;
+      box-shadow: inset 0 0 0 1.25px rgba(102, 74, 28, 0.18);
+      color: #2a2116;
       font-family: var(--mg-font);
       font-optical-sizing: auto;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -320,10 +320,10 @@
     }
 
     .mg-hud[data-theme="dark"] {
-      background: rgba(10, 27, 50, 0.62);
+      background: rgba(17, 19, 20, 0.72);
       -webkit-backdrop-filter: blur(6px) saturate(150%);
       backdrop-filter: blur(6px) saturate(150%);
-      box-shadow: inset 0 0 0 1.25px rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 0 0 1.25px rgba(255, 255, 255, 0.14);
       color: #ffffff;
     }
 
@@ -408,69 +408,17 @@
     }
   `;
 
-  function rgbaTrail(alpha) {
-    return `rgba(${trailRgb[0]}, ${trailRgb[1]}, ${trailRgb[2]}, ${alpha})`;
-  }
-
-  function makeStartGradient(ctx, x0, y0, x1, y1, fadeLen) {
-    const dist = Math.hypot(x1 - x0, y1 - y0);
-    if (dist < 1) return displaySettings.trailColor;
-    const stop = Math.min(1, Math.max(0.02, fadeLen / dist));
-    const grad = ctx.createLinearGradient(x0, y0, x1, y1);
-    grad.addColorStop(0, rgbaTrail(0));
-    grad.addColorStop(stop, rgbaTrail(1));
-    if (stop < 1) grad.addColorStop(1, rgbaTrail(1));
-    return grad;
-  }
-
-  function makeHeadGradient(ctx, x0, y0, x1, y1, fadeLen) {
-    const dist = Math.hypot(x1 - x0, y1 - y0);
-    if (dist < 1) return displaySettings.trailColor;
-    const solidEnd = Math.max(0, 1 - Math.min(1, fadeLen / dist));
-    const grad = ctx.createLinearGradient(x0, y0, x1, y1);
-    grad.addColorStop(0, rgbaTrail(1));
-    if (solidEnd > 0) grad.addColorStop(solidEnd, rgbaTrail(1));
-    grad.addColorStop(1, rgbaTrail(0));
-    return grad;
-  }
-
-  function makeBothEndsGradient(ctx, x0, y0, x1, y1, startFade, headFade) {
-    const dist = Math.hypot(x1 - x0, y1 - y0);
-    if (dist < 1) return displaySettings.trailColor;
-    const sStop = Math.min(0.45, Math.max(0.02, startFade / dist));
-    const hStop = Math.max(sStop, 1 - Math.min(0.55, headFade / dist));
-    const grad = ctx.createLinearGradient(x0, y0, x1, y1);
-    grad.addColorStop(0, rgbaTrail(0));
-    grad.addColorStop(sStop, rgbaTrail(1));
-    if (hStop > sStop) grad.addColorStop(hStop, rgbaTrail(1));
-    grad.addColorStop(1, rgbaTrail(0));
-    return grad;
-  }
-
-  function strokeSplineSlice(ctx, pts, curX, curY, fromIdx, toIdx, strokeStyle) {
-    const len = pts.length;
-    const startX = fromIdx === 1 ? pts[0].x : (pts[fromIdx - 1].x + pts[fromIdx].x) * 0.5;
-    const startY = fromIdx === 1 ? pts[0].y : (pts[fromIdx - 1].y + pts[fromIdx].y) * 0.5;
-
-    ctx.beginPath();
-    ctx.moveTo(startX, startY);
-    for (let k = fromIdx; k <= toIdx; k++) {
-      const endX = k === len - 1 ? curX : (pts[k].x + pts[k + 1].x) * 0.5;
-      const endY = k === len - 1 ? curY : (pts[k].y + pts[k + 1].y) * 0.5;
-      ctx.quadraticCurveTo(pts[k].x, pts[k].y, endX, endY);
-    }
-
+  function strokePath(ctx, color) {
     if (displaySettings.trailStyle === "glow") {
       const baseW = Number(displaySettings.trailWidth) || 3.6;
       ctx.save();
-      ctx.strokeStyle = strokeStyle;
+      ctx.strokeStyle = color;
       ctx.globalAlpha = 0.26;
       ctx.lineWidth = baseW * 2.7;
       ctx.stroke();
       ctx.restore();
     }
-
-    ctx.strokeStyle = strokeStyle;
+    ctx.strokeStyle = color;
     ctx.stroke();
   }
 
@@ -489,57 +437,21 @@
 
     const len = points.length;
     const last = points[len - 1];
-    const totalLen = last.d + Math.hypot(curX - last.x, curY - last.y);
-    if (totalLen < 1) return;
+    const color = displaySettings.trailColor || "#F37420";
 
-    const startFadeLen = Math.min(28, Math.max(4, totalLen * 0.05));
-    const headFadeLen = Math.min(34, Math.max(10, totalLen * 0.14));
-
+    ctx.beginPath();
+    ctx.moveTo(points[0].x, points[0].y);
     if (len === 1) {
-      ctx.strokeStyle = makeBothEndsGradient(ctx, points[0].x, points[0].y, curX, curY, startFadeLen, headFadeLen);
-      ctx.beginPath();
-      ctx.moveTo(points[0].x, points[0].y);
       ctx.lineTo(curX, curY);
-      ctx.stroke();
-      return;
-    }
-
-    let startSplit = len - 1;
-    for (let k = 1; k < len; k++) {
-      if (points[k].d >= startFadeLen) {
-        startSplit = k;
-        break;
+    } else {
+      for (let i = 1; i < len - 1; i++) {
+        const midX = (points[i].x + points[i + 1].x) * 0.5;
+        const midY = (points[i].y + points[i + 1].y) * 0.5;
+        ctx.quadraticCurveTo(points[i].x, points[i].y, midX, midY);
       }
+      ctx.quadraticCurveTo(last.x, last.y, curX, curY);
     }
-
-    const headThreshold = totalLen - headFadeLen;
-    let headStart = 1;
-    for (let k = len - 1; k >= 1; k--) {
-      if (points[k].d <= headThreshold) {
-        headStart = Math.min(len - 1, k + 1);
-        break;
-      }
-    }
-
-    if (startSplit >= headStart) {
-      const grad = makeBothEndsGradient(ctx, points[0].x, points[0].y, curX, curY, startFadeLen, headFadeLen);
-      strokeSplineSlice(ctx, points, curX, curY, 1, len - 1, grad);
-      return;
-    }
-
-    const tailEndX = (points[startSplit].x + points[startSplit + 1].x) * 0.5;
-    const tailEndY = (points[startSplit].y + points[startSplit + 1].y) * 0.5;
-    const tailGrad = makeStartGradient(ctx, points[0].x, points[0].y, tailEndX, tailEndY, startFadeLen);
-    strokeSplineSlice(ctx, points, curX, curY, 1, startSplit, tailGrad);
-
-    if (startSplit + 1 <= headStart - 1) {
-      strokeSplineSlice(ctx, points, curX, curY, startSplit + 1, headStart - 1, displaySettings.trailColor);
-    }
-
-    const headStartX = (points[headStart - 1].x + points[headStart].x) * 0.5;
-    const headStartY = (points[headStart - 1].y + points[headStart].y) * 0.5;
-    const headGrad = makeHeadGradient(ctx, headStartX, headStartY, curX, curY, headFadeLen);
-    strokeSplineSlice(ctx, points, curX, curY, headStart, len - 1, headGrad);
+    strokePath(ctx, color);
   }
 
   function scheduleTrailRender() {
