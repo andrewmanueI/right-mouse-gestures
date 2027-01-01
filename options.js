@@ -452,8 +452,8 @@ function formatArrows(code) {
 }
 
 function applyHudSize(size) {
-  const value = size === "small" || size === "large" ? size : "medium";
-  let idx = 1;
+  const value = size === "small" || size === "medium" ? size : "large";
+  let idx = 2;
   hudSizeButtons.forEach((btn) => {
     const active = btn.dataset.size === value;
     if (active) idx = Number(btn.dataset.idx) || 0;
@@ -849,7 +849,7 @@ widthButtons.forEach((btn) => {
 
 hudSizeButtons.forEach((btn) => {
   btn.onclick = () => {
-    const hudSize = btn.dataset.size || "medium";
+    const hudSize = btn.dataset.size || "large";
     applyHudSize(hudSize);
     chrome.storage.sync.set({ hudSize });
     flashSaved();
@@ -883,7 +883,7 @@ chrome.storage.sync.get(
     showTrail: true,
     showGestureName: true,
     theme: "auto",
-    hudSize: "medium",
+    hudSize: "large",
     trailColor: "#FFD60A",
     trailStyle: "smooth",
     trailWidth: 3.6,

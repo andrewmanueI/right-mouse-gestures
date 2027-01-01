@@ -17,7 +17,7 @@
     showTrail: true,
     showGestureName: true,
     theme: "auto",
-    hudSize: "medium",
+    hudSize: "large",
     trailColor: "#FFD60A",
     trailStyle: "smooth",
     trailWidth: 3.6
@@ -92,7 +92,7 @@
         showTrail: true,
         showGestureName: true,
         theme: "auto",
-        hudSize: "medium",
+        hudSize: "large",
         trailColor: "#FFD60A",
         trailStyle: "smooth",
         trailWidth: 3.6
@@ -102,7 +102,7 @@
           showTrail: result.showTrail,
           showGestureName: result.showGestureName,
           theme: result.theme || "auto",
-          hudSize: result.hudSize || "medium",
+          hudSize: result.hudSize || "large",
           trailColor: result.trailColor || "#FFD60A",
           trailStyle: result.trailStyle || "smooth",
           trailWidth: Number(result.trailWidth) || 3.6
@@ -139,7 +139,7 @@
         if (trail) trail.hud.dataset.theme = resolveHudTheme();
       }
       if (changes.hudSize) {
-        displaySettings.hudSize = changes.hudSize.newValue || "medium";
+        displaySettings.hudSize = changes.hudSize.newValue || "large";
         if (trail) trail.hud.dataset.size = displaySettings.hudSize;
       }
       if (changes.trailColor) {
@@ -564,7 +564,7 @@
     const hud = document.createElement("div");
     hud.className = "mg-hud";
     hud.dataset.theme = resolveHudTheme();
-    hud.dataset.size = displaySettings.hudSize || "medium";
+    hud.dataset.size = displaySettings.hudSize || "large";
 
     const iconSvg = document.createElementNS(SVG_NS, "svg");
     iconSvg.setAttribute("class", "mg-icon");
