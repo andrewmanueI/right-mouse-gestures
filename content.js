@@ -383,78 +383,6 @@
       height: 40px;
     }
 
-    .mg-chv {
-      animation: mg-runway-wave 920ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
-    .mg-c1 { animation-delay: 0ms; }
-    .mg-c2 { animation-delay: 140ms; }
-    .mg-c3 { animation-delay: 280ms; }
-
-    @keyframes mg-runway-wave {
-      0%, 100% { opacity: 0.3; }
-      42% { opacity: 1; }
-      72% { opacity: 0.42; }
-    }
-
-    .mg-anim-right {
-      animation: mg-bounce-right 920ms cubic-bezier(0.38, 0, 0.22, 1) infinite;
-    }
-    @keyframes mg-bounce-right {
-      0%, 100% { transform: translate3d(-2px, 0, 0); }
-      48% { transform: translate3d(5px, 0, 0); }
-    }
-
-    .mg-anim-left {
-      animation: mg-bounce-left 920ms cubic-bezier(0.38, 0, 0.22, 1) infinite;
-    }
-    @keyframes mg-bounce-left {
-      0%, 100% { transform: translate3d(2px, 0, 0); }
-      48% { transform: translate3d(-5px, 0, 0); }
-    }
-
-    .mg-anim-up {
-      animation: mg-bounce-up 920ms cubic-bezier(0.38, 0, 0.22, 1) infinite;
-    }
-    @keyframes mg-bounce-up {
-      0%, 100% { transform: translate3d(0, 2px, 0); }
-      48% { transform: translate3d(0, -4.5px, 0); }
-    }
-
-    .mg-anim-down {
-      animation: mg-bounce-down 920ms cubic-bezier(0.38, 0, 0.22, 1) infinite;
-    }
-    @keyframes mg-bounce-down {
-      0%, 100% { transform: translate3d(0, -2px, 0); }
-      48% { transform: translate3d(0, 4.5px, 0); }
-    }
-
-    .mg-anim-spin {
-      transform-origin: center;
-      animation: mg-spin 1200ms cubic-bezier(0.45, 0.05, 0.25, 1) infinite;
-    }
-    @keyframes mg-spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .mg-anim-undo {
-      transform-origin: center;
-      animation: mg-undo-nudge 960ms cubic-bezier(0.38, 0, 0.22, 1) infinite;
-    }
-    @keyframes mg-undo-nudge {
-      0%, 100% { transform: rotate(0deg); }
-      45% { transform: rotate(-22deg); }
-    }
-
-    .mg-anim-pulse {
-      transform-origin: center;
-      animation: mg-gentle-pulse 960ms cubic-bezier(0.38, 0, 0.22, 1) infinite;
-    }
-    @keyframes mg-gentle-pulse {
-      0%, 100% { transform: scale(1); }
-      48% { transform: scale(1.1); }
-    }
-
     .mg-label {
       font-size: 17px;
       font-weight: 600;
@@ -777,7 +705,7 @@
     };
 
     trail.labelText.textContent = name;
-    trail.iconSvg.setAttribute("class", `mg-icon ${iconDef.anim}`);
+    trail.iconSvg.setAttribute("class", "mg-icon");
     trail.iconSvg.innerHTML = iconDef.svg;
 
     if (!trail.hudShown) {
