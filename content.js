@@ -42,18 +42,12 @@
     ctx.lineWidth = w;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
+    ctx.shadowBlur = 0;
+    ctx.shadowColor = "transparent";
     if (displaySettings.trailStyle === "dashed") {
       ctx.setLineDash([w * 2.5, w * 2.1]);
-      ctx.shadowBlur = 0;
-      ctx.shadowColor = "transparent";
-    } else if (displaySettings.trailStyle === "glow") {
-      ctx.setLineDash([]);
-      ctx.shadowColor = `rgba(${trailRgb[0]}, ${trailRgb[1]}, ${trailRgb[2]}, 0.55)`;
-      ctx.shadowBlur = Math.max(6, w * 2.4);
     } else {
       ctx.setLineDash([]);
-      ctx.shadowBlur = 0;
-      ctx.shadowColor = "transparent";
     }
   }
 
@@ -458,7 +452,6 @@
     const startX = fromIdx === 1 ? pts[0].x : (pts[fromIdx - 1].x + pts[fromIdx].x) * 0.5;
     const startY = fromIdx === 1 ? pts[0].y : (pts[fromIdx - 1].y + pts[fromIdx].y) * 0.5;
 
-    ctx.strokeStyle = strokeStyle;
     ctx.beginPath();
     ctx.moveTo(startX, startY);
     for (let k = fromIdx; k <= toIdx; k++) {
@@ -466,6 +459,18 @@
       const endY = k === len - 1 ? curY : (pts[k].y + pts[k + 1].y) * 0.5;
       ctx.quadraticCurveTo(pts[k].x, pts[k].y, endX, endY);
     }
+
+    if (displaySettings.trailStyle === "glow") {
+      const baseW = Number(displaySettings.trailWidth) || 3.6;
+      ctx.save();
+      ctx.strokeStyle = strokeStyle;
+      ctx.globalAlpha = 0.26;
+      ctx.lineWidth = baseW * 2.7;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.strokeStyle = strokeStyle;
     ctx.stroke();
   }
 
